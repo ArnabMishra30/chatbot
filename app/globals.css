@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap");
+
+:root {
+  --brand-yellow: #f5c518;
+  --brand-dark: #0e0e0e;
+}
+
+html,
+body {
+  background: #fffdf7;
+  color: #0e0e0e;
+  scroll-behavior: smooth;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-brand-yellow px-6 py-3 font-semibold text-brand-dark shadow-md transition hover:scale-[1.02] hover:shadow-lg;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-full border border-brand-dark px-6 py-3 font-semibold text-brand-dark transition hover:bg-brand-dark hover:text-brand-yellow;
+  }
+  .section {
+    @apply py-20 px-4 md:px-8;
+  }
+  .container-narrow {
+    @apply mx-auto max-w-6xl;
+  }
+  .eyebrow {
+    @apply uppercase tracking-[0.25em] text-xs font-semibold text-brand-yellow;
+  }
+  .heading-display {
+    @apply font-display text-4xl md:text-5xl lg:text-6xl leading-tight;
+  }
+}
+
+/* simple fade animation for hero slides */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+.fade-slide { animation: fadeIn 1.2s ease forwards; }
